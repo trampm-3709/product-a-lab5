@@ -38,7 +38,8 @@ Product A **không phải sàn đấu giá**: 相対取引 chiếm khoảng 90%,
 | `estimate.md` | Đường dẫn báo cáo HTML, issue mẫu skill chấm, cách quy ra giờ, tổng theo epic, so với LAB-1 |
 | `progress-report.md` | Iteration 1: trạng thái, burndown, rủi ro trễ |
 | `AI-report.md` | Skill và prompt, cách dùng Agent ghi SWP lên Project, quy trình review, lỗi AI, hiệu quả và hạn chế |
-| `swp-report/` | Báo cáo HTML của skill chấm SWP |
+| `swp-report/` | Báo cáo HTML chấm SWP |
+| `.nojekyll` | File trống, để GitHub Pages hiển thị báo cáo HTML nguyên bản (tắt Jekyll) |
 
 Không có thư mục `skills/`: bài này không tự viết hay chỉnh skill nào.
 
