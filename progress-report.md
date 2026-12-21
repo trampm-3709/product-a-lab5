@@ -41,9 +41,10 @@
 | I-05-01 SCR-12 lọc quyền mua せり | 2 | Dev B |
 | I-06-03 COR-1 lọc theo người yêu cầu | 1 | Dev C |
 | I-08-02 Batch báo cáo khi khóa ngày | 6 | Dev C |
-| **Cộng: 9 issue** | **42** | |
+| I-09-00 Làm rõ quy tắc 完納奨励金 (việc làm rõ) | 0 | BrSE |
+| **Cộng: 10 issue** | **42** | |
 
-Ngoài ra, BrSE làm 4 việc làm rõ (không tính SWP): I-09-00 (完納奨励金), I-12-01c (mẫu báo cáo), I-16-01c (dữ liệu mẫu), I-15-01a (mã lô khi offline).
+BrSE làm 4 việc làm rõ (không tính SWP): I-09-00 (完納奨励金, là issue), I-12-01c (mẫu báo cáo), I-16-01c (dữ liệu mẫu), I-15-01a (mã lô khi offline).
 
 ## 2. Trạng thái
 
@@ -55,8 +56,9 @@ Số liệu cuối ngày 13/01/2027.
 | Review | 1 | 6 | I-01-01 RLS: nhãn `constraint:legal` nên cần 2 người review; mới có 1 người |
 | In progress | 2 | 20 | I-02-01: sub a xong (6), b đang làm (3), c chưa làm (4). I-04-02: sub a xong (3), b đang làm (4). **9 SWP sub-issue đã Done** |
 | Ready (chưa bắt đầu) | 1 | 6 | I-08-02: Dev C phải chuyển sang hỗ trợ migration của I-02-01 |
-| **Cộng Iteration 1** | **9** | **42** | Đã xong 19 SWP (10 từ issue + 9 từ sub-issue), **còn 23 SWP** |
-| Backlog (Iteration sau) | 35 | 187 | Trong đó E09 (24 SWP) Blocked bởi I-09-00 |
+| Blocked | 1 | 0 | I-09-00 làm rõ 完納奨励金 (QA#23/24): chờ khách trả lời; việc làm rõ, không chấm SWP |
+| **Cộng Iteration 1** | **10** | **42** | Đã xong 19 SWP (10 từ issue + 9 từ sub-issue), **còn 23 SWP** |
+| Backlog (Iteration sau) | 34 | 187 | Trong đó E09 (24 SWP) chờ I-09-00 |
 | **Toàn project** | **44** | **229** | Đã xong 19 / 229 SWP = 8,3% |
 | Việc làm rõ | 4 việc | — | I-15-01a đã có buổi họp, chưa chốt. I-09-00, I-12-01c, I-16-01c đang chờ khách trả lời |
 

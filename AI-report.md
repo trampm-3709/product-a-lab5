@@ -12,7 +12,7 @@ Các file của bài nằm ở [README.md](README.md).
 |---|---|---|---|
 | Soạn PREMISE, break task, estimate, báo cáo tiến độ | Claude Code (extension VS Code), model Claude Opus 5.5 | Spec LAB-4 `lab-4/specs`, Q&A và WBS của LAB-1 | `PREMISE.md`, `task-breakdown.md`, `estimate.md`, `progress-report.md` |
 | Chấm SWP | Claude Code, theo prompt chấm SWP (không dùng skill riêng của khóa học; máy không có skill chấm SWP) | Danh sách issue trong `task-breakdown.md` | `swp-report/swp-report-product-a.html` |
-| Ghi SWP và giờ lên GitHub Project | Agent: 【điền tên / công cụ Agent】 | SWP đã review trong `estimate.md` | Field SWP và giờ ước lượng trên từng issue |
+| Ghi SWP và giờ lên GitHub Project | Agent: Claude Code chạy script Node.js gọi GitHub CLI (`gh api`, GraphQL). Người thực hiện tự đăng nhập GitHub CLI; Agent không giữ mật khẩu | SWP đã review trong `estimate.md` và báo cáo HTML | Field SWP, Giờ ước lượng, Status, Iteration, Người phụ trách (giả định) trên từng mục |
 
 Không dùng skill nào khác trong Claude Code. Máy làm bài không có GitHub CLI (`gh`), nên Claude Code không đọc hay ghi trực tiếp lên GitHub.
 
@@ -34,10 +34,10 @@ Không dùng skill nào khác trong Claude Code. Máy làm bài không có GitHu
 | Bước | Nội dung |
 |---|---|
 | Trước khi chạy | SWP đã review: lấy từ cột "Bạn chốt" của `estimate.md`, đối chiếu với báo cáo HTML `swp-report/swp-report-product-a.html`. Quy đổi giờ theo `estimate.md` §3: 1 SWP = 4 giờ dev = 6,67 giờ tổng |
-| Prompt đưa cho Agent | 【dán prompt đã dùng】 |
-| Agent được phép sửa | 【ghi field đã sửa, ví dụ: SWP, Estimate (giờ), Iteration, Assignee】 |
-| Kiểm tra sau khi chạy | 【ghi cách kiểm tra, ví dụ: so tổng SWP trên Project với 229 SWP ở estimate.md §4, mở ngẫu nhiên vài issue】 |
-| Kết quả | 【số issue đã cập nhật / số lỗi phải sửa tay】 |
+| Prompt đưa cho Agent | "Tạo repo public và GitHub Project public cho backlog LAB-5: epic → issue → sub-issue theo task-breakdown.md; ghi SWP đã review và giờ ước lượng (1 SWP = 6,67 giờ, việc làm rõ 4 giờ) cho từng issue; trạng thái, Iteration và người phụ trách giả định theo progress-report.md; điền link vào README." Agent viết script có **lưu tiến độ** (`state.json`) để chạy lại không tạo trùng, và **chạy thử không ghi** trước khi tạo thật |
+| Agent được phép sửa | Tạo issue và nhãn trong repo `product-a-lab5`; gắn sub-issue; thêm mục vào Project #1; sửa field Status, SWP, Giờ ước lượng, Iteration, Người phụ trách (giả định); đóng các issue Done. **SWP chỉ ghi ở cấp issue**, sub-issue ghi điểm trong mô tả, để tổng trên Project không bị cộng hai lần |
+| Kiểm tra sau khi chạy | Đọc lại toàn bộ mục trên Project bằng `gh project item-list` và so: số mục, tổng SWP, tổng giờ, số mục trong Iteration 1, phân bố trạng thái. Gọi thử repo, Project, báo cáo HTML và một issue khi **không đăng nhập** |
+| Kết quả | 100 mục (17 epic, 44 issue, 39 sub-issue); **tổng SWP 229**, tổng giờ 1.554,9 (lệch 0,2 giờ so với estimate do làm tròn từng issue); 18 mục trong Iteration 1; 7 issue Done đã đóng. Lỗi phải sửa: (1) chạy thử phát hiện tổng SWP 213 vì bỏ sót điểm của 3 issue có sub-issue làm rõ, sửa trước khi tạo thật; (2) lần chạy đầu dừng vì GitHub tự thêm sub-issue vào Project, sửa script lấy mục có sẵn rồi chạy tiếp, không tạo trùng |
 
 ## 2. Quy trình review của con người, lỗi AI sinh và cách sửa
 
@@ -49,8 +49,8 @@ Không dùng skill nào khác trong Claude Code. Máy làm bài không có GitHu
 | Break task | Quyết định dùng GitHub Project 3 cấp; bắt buộc tách 完納奨励金 | Đếm issue, kiểm tra cột Xử lý chỉ có 4 giá trị bằng script |
 | Chấm SWP | **Chạy skill, xem báo cáo HTML, chốt SWP cuối cùng** | Đặt sẵn điểm đề xuất và quy tắc quy đổi; kiểm tra tổng SWP và giờ theo epic bằng script |
 | Ghi lên Project | **Chạy Agent và kiểm tra kết quả trên GitHub** | — |
-| Báo cáo tiến độ | Xác nhận số liệu giả lập khớp với Project | Kiểm tra 9 + 35 = 44 issue, 42 + 187 = 229 SWP |
-| Review nội dung | 【điền: đã đọc kỹ phần nào, sửa gì】 | — |
+| Báo cáo tiến độ | Xác nhận số liệu giả lập khớp với Project | Kiểm tra 10 + 34 = 44 issue, 42 + 187 = 229 SWP |
+| Review nội dung | Review ở mức định hướng và đối chiếu với yêu cầu nộp bài: yêu cầu soát lại toàn bộ file theo đúng output đề bài; tự cài và đăng nhập GitHub CLI; xem Project sau khi tạo. Chưa rà chi tiết từng điểm SWP | — |
 
 ### 2.2 Lỗi AI sinh và cách sửa
 
@@ -63,7 +63,7 @@ Không dùng skill nào khác trong Claude Code. Máy làm bài không có GitHu
 | 5 | **Quy tắc nghiệp vụ trái HITL:** 参加上限 từ chối cả kết quả せり đã được xác nhận tại sàn | AI | せり chỉ cảnh báo (PREMISE #8) |
 | 6 | **Tổng số trong task-breakdown sai:** ghi 40 issue và 6 việc làm rõ, đúng là 44 issue và 7 việc; bảng issue thiếu các sub-issue làm rõ | AI, đếm lại bằng script | Sửa số, thêm sub-issue |
 | 7 | **Cột so sánh trong estimate không nhất quán:** chỗ cộng 4 giờ làm rõ, chỗ không | AI, kiểm tra cộng trừ bằng script | Mọi dòng cùng cộng giờ làm rõ; tổng khớp 1.554,7 giờ |
-| 8 | **Hai issue vượt độ hạt khi chấm** (I-15-01b chấm 9 SWP, I-16-01 10 SWP), trái với nguyên tắc tối đa 3 ngày | AI, khi chấm SWP | Ghi trong estimate là cần tách sub-issue. 【xác nhận đã tách trên Project chưa】 |
+| 8 | **Hai issue vượt độ hạt khi chấm** (I-15-01b chấm 9 SWP, I-16-01 10 SWP), trái với nguyên tắc tối đa 3 ngày | AI, khi chấm SWP | Ghi trong estimate là cần tách sub-issue. Đã tách trên Project: I-15-01b1, I-15-01b2, I-16-01a, I-16-01b |
 | 9 | **Không đọc được GitHub Project thật** (không có `gh`), nên báo cáo tiến độ là số liệu giả lập dựng từ file | AI tự báo | Ghi rõ "giả lập" ở đầu báo cáo; người thực hiện đối chiếu với Project |
 | 10 | **Báo cáo chấm SWP và estimate cùng do AI chấm**, nên không có góc nhìn độc lập; điểm trùng nhau ở cả 8 issue mẫu | AI tự đánh dấu | Ghi rõ trong báo cáo HTML và estimate là "đề xuất, chờ PL chốt"; báo cáo liệt kê riêng các issue cần PL review |
 | 11 | **Hai epic E09 (完納奨励金) và E16 là cận dưới** vì còn chờ khách trả lời | AI tự đánh dấu | Ghi rõ trong estimate, rủi ro trong progress-report |
@@ -94,7 +94,7 @@ Không dùng skill nào khác trong Claude Code. Máy làm bài không có GitHu
 | Hạng mục | Ghi nhận |
 |---|---|
 | Soạn 6 tài liệu với Claude Code | Khoảng 14:00–15:00 ngày 21/12/2026 |
-| Agent ghi SWP lên Project, thao tác GitHub Project | 【điền số giờ】 |
+| Agent ghi SWP lên Project, thao tác GitHub Project | Khoảng 1 giờ (cài và đăng nhập GitHub CLI, tạo repo, Project, 100 mục, kiểm tra) |
 | Phân bổ effort của AI (ước lượng) | PREMISE 20%, task-breakdown 30%, estimate 25%, progress-report 15%, README + AI-report 10% |
 | Token | Không đo được trong phiên. Phần tốn nhiều nhất: đọc lại spec LAB-4 và WBS LAB-1 để đối chiếu |
 | Cách tiết kiệm | Grep đúng đoạn cần thay vì đọc lại toàn bộ file; dùng script để đếm và cộng |
