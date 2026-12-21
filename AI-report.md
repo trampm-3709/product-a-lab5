@@ -11,7 +11,7 @@ Các file của bài nằm ở [README.md](README.md).
 | Bước | Công cụ | Đầu vào | Đầu ra |
 |---|---|---|---|
 | Soạn PREMISE, break task, estimate, báo cáo tiến độ | Claude Code (extension VS Code), model Claude Opus 5.5 | Spec LAB-4 `lab-4/specs`, Q&A và WBS của LAB-1 | `PREMISE.md`, `task-breakdown.md`, `estimate.md`, `progress-report.md` |
-| Chấm SWP | Skill chấm SWP: 【điền tên skill】 | Danh sách issue trong `task-breakdown.md` | Báo cáo HTML: 【điền đường dẫn】 |
+| Chấm SWP | Claude Code, theo prompt chấm SWP (không dùng skill riêng của khóa học; máy không có skill chấm SWP) | Danh sách issue trong `task-breakdown.md` | `swp-report/swp-report-product-a.html` |
 | Ghi SWP và giờ lên GitHub Project | Agent: 【điền tên / công cụ Agent】 | SWP đã review trong `estimate.md` | Field SWP và giờ ước lượng trên từng issue |
 
 Không dùng skill nào khác trong Claude Code. Máy làm bài không có GitHub CLI (`gh`), nên Claude Code không đọc hay ghi trực tiếp lên GitHub.
@@ -22,7 +22,7 @@ Không dùng skill nào khác trong Claude Code. Máy làm bài không có GitHu
 |---|---|---|---|
 | Tiền đề (PREMISE) | Claude Code | Đối chiếu spec LAB-4 (kèm ngày nộp) với chỗ phát sinh khi chuẩn bị break; đúng 3 phần; cột "Vì sao" phải có **nguồn cụ thể**; giả định **không ghi đè RFP**; không đổi gì thì trả đúng 1 dòng | PREMISE.md |
 | Break task | Claude Code | Đúng 4 phần; nêu rõ độ hạt, khi nào tách sub-issue, DoR/DoD, cách dùng epic → issue → sub-issue; **bắt buộc tách 完納奨励金** và giải thích; cột Xử lý **chỉ dùng 4 giá trị** | task-breakdown.md |
-| Chấm SWP | Skill chấm SWP (【tên skill】) + Claude Code | Chạy skill trên danh sách issue để lấy báo cáo HTML. Claude Code đặt thang Scope × Complexity (1–3 mỗi trục), chọn issue mẫu trải từ dễ đến khó, có 完納奨励金; cột "Skill chấm" để đối chiếu với "Bạn chốt" | estimate.md §2, `swp-report/` |
+| Chấm SWP | Claude Code | Chấm từng issue theo ma trận Scope × Complexity, xuất **một file HTML độc lập** (CSS nhúng, không phụ thuộc file ngoài, không chép RFP); có tóm tắt theo epic, bảng chi tiết **đánh dấu rõ 完納奨励金**, giả định và danh sách issue cần PL review | `swp-report/swp-report-product-a.html`, estimate.md §2 |
 | Quy ra giờ | Claude Code | Yêu cầu **một quy tắc áp dụng nhất quán**; dùng lại tỷ lệ effort của LAB-1 để so được; so với LAB-1 thì **chênh do PREMISE phải trỏ đúng dòng** | estimate.md §3–5 |
 | Báo cáo tiến độ | Claude Code | 4 phần (Iteration, trạng thái, burndown, rủi ro trễ); số liệu phải khớp 44 issue / 229 SWP; ghi rõ là giả lập | progress-report.md |
 | README, AI-report, đối chiếu với yêu cầu nộp | Claude Code | Đưa nguyên văn yêu cầu nộp bài, yêu cầu soát từng file theo đúng thứ tự phần và cột tối thiểu | README.md, AI-report.md; sửa lại các file trên |
@@ -33,7 +33,7 @@ Không dùng skill nào khác trong Claude Code. Máy làm bài không có GitHu
 
 | Bước | Nội dung |
 |---|---|
-| Trước khi chạy | SWP đã review: lấy từ cột "Bạn chốt" của `estimate.md`, sau khi đối chiếu với báo cáo HTML của skill. Quy đổi giờ theo `estimate.md` §3: 1 SWP = 4 giờ dev = 6,67 giờ tổng |
+| Trước khi chạy | SWP đã review: lấy từ cột "Bạn chốt" của `estimate.md`, đối chiếu với báo cáo HTML `swp-report/swp-report-product-a.html`. Quy đổi giờ theo `estimate.md` §3: 1 SWP = 4 giờ dev = 6,67 giờ tổng |
 | Prompt đưa cho Agent | 【dán prompt đã dùng】 |
 | Agent được phép sửa | 【ghi field đã sửa, ví dụ: SWP, Estimate (giờ), Iteration, Assignee】 |
 | Kiểm tra sau khi chạy | 【ghi cách kiểm tra, ví dụ: so tổng SWP trên Project với 229 SWP ở estimate.md §4, mở ngẫu nhiên vài issue】 |
@@ -65,7 +65,7 @@ Không dùng skill nào khác trong Claude Code. Máy làm bài không có GitHu
 | 7 | **Cột so sánh trong estimate không nhất quán:** chỗ cộng 4 giờ làm rõ, chỗ không | AI, kiểm tra cộng trừ bằng script | Mọi dòng cùng cộng giờ làm rõ; tổng khớp 1.554,7 giờ |
 | 8 | **Hai issue vượt độ hạt khi chấm** (I-15-01b chấm 9 SWP, I-16-01 10 SWP), trái với nguyên tắc tối đa 3 ngày | AI, khi chấm SWP | Ghi trong estimate là cần tách sub-issue. 【xác nhận đã tách trên Project chưa】 |
 | 9 | **Không đọc được GitHub Project thật** (không có `gh`), nên báo cáo tiến độ là số liệu giả lập dựng từ file | AI tự báo | Ghi rõ "giả lập" ở đầu báo cáo; người thực hiện đối chiếu với Project |
-| 10 | **Điểm SWP do AI đặt sẵn có thể khiến người chấm bám theo** ở cột "Bạn chốt" | AI tự đánh dấu | Giữ cột "Skill chấm" riêng để so. Chênh lệch giữa AI và skill: 【điền】 |
+| 10 | **Báo cáo chấm SWP và estimate cùng do AI chấm**, nên không có góc nhìn độc lập; điểm trùng nhau ở cả 8 issue mẫu | AI tự đánh dấu | Ghi rõ trong báo cáo HTML và estimate là "đề xuất, chờ PL chốt"; báo cáo liệt kê riêng các issue cần PL review |
 | 11 | **Hai epic E09 (完納奨励金) và E16 là cận dưới** vì còn chờ khách trả lời | AI tự đánh dấu | Ghi rõ trong estimate, rủi ro trong progress-report |
 | 12 | **Bản đầu các file chưa khớp yêu cầu nộp:** PREMISE thiếu cột "Ảnh hưởng tới issue/estimate" và "Các phương án ở LAB-4"; cột Xử lý của task-breakdown chưa trỏ dòng PREMISE; README thiếu mã học viên và `#số — tên` epic; một quyết định (khóa tài khoản dựa vào `is_active`) chỉ ghi ở task-breakdown, chưa có trong PREMISE | **Con người** (đưa yêu cầu nộp bài) | Soát lại từng file theo yêu cầu; thêm PREMISE #10 và G-7; cập nhật mọi link "PREMISE dòng n" |
 | 13 | **Tên thật của người làm nằm trong file** sẽ đưa lên repo public | AI, khi soát luật public | Thay bằng mã học viên |
@@ -85,7 +85,7 @@ Không dùng skill nào khác trong Claude Code. Máy làm bài không có GitHu
 |---|---|---|
 | Báo cáo tiến độ là giả lập, không đọc từ Project | Không có GitHub CLI; bài tập yêu cầu giả lập | Cài `gh`, cho AI đọc Project rồi tính burndown từ dữ liệu thật |
 | Hệ số 1 SWP = 4 giờ dev chưa được kiểm chứng | Chưa có số liệu tốc độ thật | Hiệu chỉnh sau 1–2 Iteration |
-| SWP do AI đặt sẵn trước khi skill chấm | Làm estimate trước khi có báo cáo HTML | Chạy skill trước, rồi mới để AI viết estimate |
+| Điểm SWP do cùng một AI chấm cho cả báo cáo và estimate | Máy không có skill chấm SWP riêng của khóa học | Dùng skill chấm độc lập, hoặc cho người thứ hai chấm mù rồi so |
 | Cập nhật task-breakdown chưa theo kịp estimate (2 issue cần tách) | Làm tuần tự, sửa ở file sau | Sửa ngược file trước ngay khi phát hiện |
 | Spec và giả định chưa có khách xác nhận | Khách hư cấu | Họp chốt các issue làm rõ trước Iteration 2 |
 
@@ -94,7 +94,7 @@ Không dùng skill nào khác trong Claude Code. Máy làm bài không có GitHu
 | Hạng mục | Ghi nhận |
 |---|---|
 | Soạn 6 tài liệu với Claude Code | Khoảng 14:00–15:00 ngày 21/12/2026 |
-| Chạy skill chấm SWP, Agent, thao tác GitHub Project | 【điền số giờ】 |
+| Agent ghi SWP lên Project, thao tác GitHub Project | 【điền số giờ】 |
 | Phân bổ effort của AI (ước lượng) | PREMISE 20%, task-breakdown 30%, estimate 25%, progress-report 15%, README + AI-report 10% |
 | Token | Không đo được trong phiên. Phần tốn nhiều nhất: đọc lại spec LAB-4 và WBS LAB-1 để đối chiếu |
 | Cách tiết kiệm | Grep đúng đoạn cần thay vì đọc lại toàn bộ file; dùng script để đếm và cộng |

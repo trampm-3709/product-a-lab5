@@ -2,7 +2,7 @@
 
 ## 1. Báo cáo HTML của skill chấm SWP
 
-**Đường dẫn:** [`swp-report/【tên file】.html`](swp-report/) (báo cáo HTML do skill chấm SWP tạo ra, đặt trong repo)
+**Đường dẫn:** [`swp-report/swp-report-product-a.html`](swp-report/swp-report-product-a.html). Báo cáo do Claude Code chấm theo ma trận Scope × Complexity, từ prompt chấm SWP; không dùng skill riêng của khóa học
 
 Căn cứ: [task-breakdown.md](task-breakdown.md) (17 epic, 44 issue) và [PREMISE.md](PREMISE.md) của LAB-5. Cập nhật 21/12/2026.
 
@@ -18,23 +18,18 @@ Thang chấm: **SWP = Scope × Complexity**, mỗi trục chấm 1–3.
 
 SWP chỉ nhận các giá trị 1, 2, 3, 4, 6, 9. **9 SWP là vượt độ hạt 3 ngày** (task-breakdown §1.2), nên phải tách sub-issue.
 
-Cột "Bạn chốt" đã điền sẵn theo điểm dùng để tính các bảng bên dưới. Khi có báo cáo của skill:
-
-1. Điền cột "Skill chấm".
-2. Nếu skill chọn issue khác thì thay các dòng mẫu.
-3. Dòng nào bạn chốt khác điểm hiện tại thì sửa luôn bảng ở mục 4.
-4. Dòng nào giữ nguyên điểm của skill thì ghi "Giữ nguyên" và lý do ở cột Lý do.
+**Kết quả đối chiếu:** giữ nguyên cả 8 issue mẫu. Lý do: báo cáo và bảng estimate dùng cùng thang chấm và cùng cách tách sub-issue, nên điểm trùng nhau. Phần cần cân nhắc nằm ở danh sách "Issue cần PL review" của báo cáo (mục 3), chủ yếu là E09 và E16 còn là cận dưới.
 
 | Issue | Skill chấm Scope × Complexity → SWP | Bạn chốt | Lý do |
 |---|---|---|---|
-| I-04-03 SCR-11: lọc trạng thái giao hàng, dòng tổng | 【điền】 | 1 × 1 → **1** | Thêm bộ lọc và một dòng tổng trên màn hình có sẵn; không có quy tắc mới |
-| I-05-01 SCR-12: lọc quyền mua せり, giờ không ở tương lai, bảng mới | 【điền】 | 2 × 1 → **2** | Chạm DB (đọc `buy_permissions`), API và màn hình; quy tắc đã có sẵn trong `trade_block_reason()` |
-| I-04-02 差戻し và sửa nháp | 【điền】 | (1×3) + (2×2) → **7** | Sub a: function `return_trade()` có ràng buộc HITL người trả ≠ người nhập (C3). Sub b: hai API và màn hình (S2 C2). Tổng > 6 nên đã tách 2 sub-issue |
-| I-02-01 Lịch sử tư cách | 【điền】 | (2×3) + (1×3) + (2×2) → **13** | Migration dữ liệu có sẵn + ràng buộc pháp lý 許可/承認 + sửa hàm kiểm tra dùng chung cho 相対 và せり. Rủi ro cao nên tách 3 sub-issue |
-| I-01-03 SCR-02 quản lý tài khoản | 【điền】 | (2×3) + (1×2) + (2×2) → **12** | Edge Function giữ khóa secret (PREMISE dòng 17) là hạ tầng ngoài và nhạy cảm bảo mật → C3 |
-| I-08-02 Batch báo cáo khi khóa ngày + cảnh báo 10:50 | 【điền】 | 2 × 3 → **6** | Kích hoạt theo sự kiện khóa ngày, có mốc 11:00 của RFP, dùng Supabase Cron |
-| I-09-02 Hàm tính 完納奨励金 | 【điền】 | (2×3) + (1×3) → **9** | Tính tiền thật theo version; test vector Appendix C riêng. Đang Blocked bởi I-09-00 nên đây là điểm cận dưới |
-| I-15-01 Offline tiếp nhận lô và giao hàng | 【điền】 | (2×3) + (2×3) → **12** + 4 giờ làm rõ | Sub b ở task-breakdown được chấm 3×3 = 9, vượt độ hạt, nên **tách thành b1** (lưu tạm, hàng đợi) và **b2** (gửi lại, chống trùng). Sub a là việc làm rõ, ước trực tiếp |
+| I-04-03 SCR-11: lọc trạng thái giao hàng, dòng tổng | 1 × 1 → 1 | 1 × 1 → **1** | Thêm bộ lọc và một dòng tổng trên màn hình có sẵn; không có quy tắc mới |
+| I-05-01 SCR-12: lọc quyền mua せり, giờ không ở tương lai, bảng mới | 2 × 1 → 2 | 2 × 1 → **2** | Chạm DB (đọc `buy_permissions`), API và màn hình; quy tắc đã có sẵn trong `trade_block_reason()` |
+| I-04-02 差戻し và sửa nháp | (1×3) + (2×2) → 7 | (1×3) + (2×2) → **7** | Sub a: function `return_trade()` có ràng buộc HITL người trả ≠ người nhập (C3). Sub b: hai API và màn hình (S2 C2). Tổng > 6 nên đã tách 2 sub-issue |
+| I-02-01 Lịch sử tư cách | (2×3) + (1×3) + (2×2) → 13 | (2×3) + (1×3) + (2×2) → **13** | Migration dữ liệu có sẵn + ràng buộc pháp lý 許可/承認 + sửa hàm kiểm tra dùng chung cho 相対 và せり. Rủi ro cao nên tách 3 sub-issue |
+| I-01-03 SCR-02 quản lý tài khoản | (2×3) + (1×2) + (2×2) → 12 | (2×3) + (1×2) + (2×2) → **12** | Edge Function giữ khóa secret (PREMISE dòng 17) là hạ tầng ngoài và nhạy cảm bảo mật → C3 |
+| I-08-02 Batch báo cáo khi khóa ngày + cảnh báo 10:50 | 2 × 3 → 6 | 2 × 3 → **6** | Kích hoạt theo sự kiện khóa ngày, có mốc 11:00 của RFP, dùng Supabase Cron |
+| I-09-02 Hàm tính 完納奨励金 | (2×3) + (1×3) → 9 | (2×3) + (1×3) → **9** | Tính tiền thật theo version; test vector Appendix C riêng. Đang Blocked bởi I-09-00 nên đây là điểm cận dưới |
+| I-15-01 Offline tiếp nhận lô và giao hàng | (2×3) + (2×3) → 12 | (2×3) + (2×3) → **12** + 4 giờ làm rõ | Sub b ở task-breakdown được chấm 3×3 = 9, vượt độ hạt, nên **tách thành b1** (lưu tạm, hàng đợi) và **b2** (gửi lại, chống trùng). Sub a là việc làm rõ, ước trực tiếp |
 
 ## 3. Cách quy ra giờ
 

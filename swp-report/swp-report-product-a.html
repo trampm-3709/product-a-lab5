@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Báo cáo chấm SWP – Product A (LAB-5)</title>
+<style>
+:root{--ink:#1f2933;--mut:#5f6b76;--line:#d5dbe1;--bg:#f6f8fa;--money:#fff4e5;--moneyb:#c25e00;--legal:#e8f1fb;--legalb:#1d5fa8;--hitl:#eaf6ee;--hitlb:#1e7b45;--rev:#fdecee;--revb:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:14px/1.55 "Segoe UI","Yu Gothic UI","Meiryo",sans-serif;color:var(--ink);background:#fff}
+main{max-width:1180px;margin:0 auto;padding:28px 24px 48px}h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:32px 0 10px;border-bottom:2px solid var(--line);padding-bottom:4px}
+.meta{color:var(--mut);margin-bottom:18px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px}.card b{display:block;font-size:26px}.card span{color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;text-align:left}th{background:var(--bg);position:sticky;top:0}td.n{text-align:right;white-space:nowrap}td.swp{font-weight:700}td.over{color:var(--revb)}
+tr.moneyrow td{background:var(--money)}tr.clarrow td{color:var(--mut);font-style:italic}
+.bar{height:12px;background:#9aa9b8;border-radius:3px}.bar.money{background:var(--moneyb)}
+.b{display:inline-block;font-size:11px;font-style:normal;border-radius:10px;padding:0 7px;margin:1px 2px 1px 0;border:1px solid}.b.money{background:var(--money);color:var(--moneyb);border-color:var(--moneyb)}.b.legal{background:var(--legal);color:var(--legalb);border-color:var(--legalb)}.b.hitl{background:var(--hitl);color:var(--hitlb);border-color:var(--hitlb)}.b.clar{background:#f1f3f5;color:var(--mut);border-color:#adb5bd}.b.rev{background:var(--rev);color:var(--revb);border-color:var(--revb)}
+.matrix td,.matrix th{text-align:center;width:60px}.matrix th:first-child{width:auto;text-align:left}.note{background:var(--bg);border-left:4px solid #9aa9b8;padding:10px 14px;margin:10px 0}
+ul{margin:6px 0 0 20px;padding:0}li{margin:3px 0}footer{margin-top:36px;color:var(--mut);font-size:12px}
+@media print{th{position:static}}
+</style></head><body><main>
+<h1>Báo cáo chấm SWP – Product A (LAB-5)</h1>
+<div class="meta">Đầu vào: task-breakdown.md (bản 21/12/2026) · Người chấm: Claude Code (AI), theo ma trận Scope × Complexity · Trạng thái: <b>đề xuất, chờ PL chốt</b></div>
+<div class="note">Product A là hệ thống hỗ trợ vận hành chợ bán buôn thủy sản (khách hàng hư cấu), <b>không phải sàn đấu giá</b>: 相対取引 là luồng chính, せり chỉ ghi kết quả cuối. "4 vai trò" là 4 loại người tham gia chợ (卸売業者, 仲卸 – 許可, 売買参加者 – 承認, 買出人); họ không đăng nhập. Nhân viên đăng nhập theo 7 role riêng.</div>
+
+<h2>1. Tóm tắt</h2>
+<div class="cards">
+<div class="card"><b>44</b><span>issue (16 epic có issue / 17 epic)</span></div>
+<div class="card"><b>229</b><span>SWP tổng</span></div>
+<div class="card"><b>24</b><span>SWP của 完納奨励金 (E09)</span></div>
+<div class="card"><b>7</b><span>việc làm rõ (không chấm SWP)</span></div>
+</div>
+<h3>Thang chấm</h3>
+<table class="matrix"><tr><th>Scope ↓ / Complexity →</th><th>1</th><th>2</th><th>3</th></tr>
+<tr><th>1 – một tầng hoặc một màn hình, sửa nhỏ</th><td>1</td><td>2</td><td>3</td></tr>
+<tr><th>2 – đủ DB + API + màn hình cho một hành vi</th><td>2</td><td>4</td><td>6</td></tr>
+<tr><th>3 – nhiều bảng / màn hình, hoặc migration dữ liệu có sẵn</th><td>3</td><td>6</td><td><b style="color:var(--revb)">9 → phải tách</b></td></tr></table>
+<p>Complexity: 1 – không có quy tắc mới · 2 – có quy tắc hoặc trạng thái mới · 3 – ràng buộc đặc thù (tiền, pháp lý, HITL), chạy đồng thời hoặc hạ tầng ngoài. Issue có sub-issue: SWP của issue = tổng các sub-issue.</p>
+<h3>Phân bố theo epic</h3>
+<table><tr><th>Epic</th><th>Số issue</th><th>SWP</th><th style="width:40%">Tỷ trọng</th></tr>
+<tr><td><b>E00</b> Nền tảng</td><td class="n">3</td><td class="n swp">10</td><td><div class="bar" style="width:35.714285714285715%"></div></td></tr>
+<tr><td><b>E01</b> Xác thực, phân quyền</td><td class="n">4</td><td class="n swp">28</td><td><div class="bar" style="width:100%"></div></td></tr>
+<tr><td><b>E02</b> Người tham gia, tư cách (4 vai trò, 許可 / 承認)</td><td class="n">5</td><td class="n swp">28</td><td><div class="bar" style="width:100%"></div></td></tr>
+<tr><td><b>E03</b> Lô, 目利き</td><td class="n">2</td><td class="n swp">8</td><td><div class="bar" style="width:28.57142857142857%"></div></td></tr>
+<tr><td><b>E04</b> 相対取引 (luồng chính)</td><td class="n">3</td><td class="n swp">12</td><td><div class="bar" style="width:42.857142857142854%"></div></td></tr>
+<tr><td><b>E05</b> せり (chỉ ghi kết quả cuối)</td><td class="n">2</td><td class="n swp">3</td><td><div class="bar" style="width:10.714285714285714%"></div></td></tr>
+<tr><td><b>E06</b> Sửa sau chốt</td><td class="n">3</td><td class="n swp">9</td><td><div class="bar" style="width:32.142857142857146%"></div></td></tr>
+<tr><td><b>E07</b> Giao hàng</td><td class="n">2</td><td class="n swp">14</td><td><div class="bar" style="width:50%"></div></td></tr>
+<tr><td><b>E08</b> Đối soát, khóa ngày</td><td class="n">2</td><td class="n swp">7</td><td><div class="bar" style="width:25%"></div></td></tr>
+<tr class="moneyrow"><td><b>E09</b> 完納奨励金 (ràng buộc đặc thù, tách riêng)</td><td class="n">5</td><td class="n swp">24</td><td><div class="bar money" style="width:85.71428571428571%"></div></td></tr>
+<tr><td><b>E10</b> Version quy chế (業務規程)</td><td class="n">2</td><td class="n swp">16</td><td><div class="bar" style="width:57.14285714285714%"></div></td></tr>
+<tr><td><b>E11</b> Thông báo</td><td class="n">2</td><td class="n swp">12</td><td><div class="bar" style="width:42.857142857142854%"></div></td></tr>
+<tr><td><b>E12</b> Báo cáo, kế toán</td><td class="n">3</td><td class="n swp">20</td><td><div class="bar" style="width:71.42857142857143%"></div></td></tr>
+<tr><td><b>E13</b> Audit</td><td class="n">0</td><td class="n swp">0</td><td><div class="bar" style="width:0%"></div></td></tr>
+<tr><td><b>E14</b> Đính kèm, lưu trữ</td><td class="n">2</td><td class="n swp">10</td><td><div class="bar" style="width:35.714285714285715%"></div></td></tr>
+<tr><td><b>E15</b> Vận hành</td><td class="n">3</td><td class="n swp">18</td><td><div class="bar" style="width:64.28571428571429%"></div></td></tr>
+<tr><td><b>E16</b> Di chuyển dữ liệu</td><td class="n">1</td><td class="n swp">10</td><td><div class="bar" style="width:35.714285714285715%"></div></td></tr>
+<tr><th>Cộng</th><th class="n">44</th><th class="n">229</th><th>229 SWP</th></tr></table>
+<p>E13 Audit không có issue riêng: phần còn thiếu nằm ở I-01-04 (E01).</p>
+
+<h2>2. Chi tiết từng issue</h2>
+<p>Hàng nền cam là 完納奨励金. Hàng chữ nghiêng là việc làm rõ, không chấm SWP.</p>
+<table><tr><th>Mã / tên issue</th><th>Epic</th><th>Scope</th><th>Complexity</th><th>SWP đề xuất</th><th>Ghi chú</th></tr>
+<tr class=""><td><b>I-00-01</b> Hạ tầng job: Supabase Cron + pg_net</td><td>E00</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> Nền cho job 失効, batch báo cáo, email, Glacier</td></tr>
+<tr class=""><td><b>I-00-02</b> Thanh ngày nghiệp vụ và common spec</td><td>E00</td><td class="n">2</td><td class="n">1</td><td class="n swp">2</td><td> Dùng chung mọi màn hình</td></tr>
+<tr class=""><td><b>I-00-03</b> Hạ tầng production: gói trả phí, PITR, diễn tập khôi phục</td><td>E00</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td><span class="b rev">PL review</span> Chờ khách chọn gói hạ tầng</td></tr>
+<tr class=""><td><b>I-01-01</b> RLS giới hạn đọc theo role</td><td>E01</td><td class="n">3</td><td class="n">2</td><td class="n swp">6</td><td><span class="b legal">許可/承認・規程</span> <span class="b rev">PL review</span> 16 bảng; chạm mọi màn hình đọc dữ liệu</td></tr>
+<tr class=""><td><b>I-01-02a</b> MFA: bật TOTP, màn hình đăng ký</td><td>E01</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> </td></tr>
+<tr class=""><td><b>I-01-02b</b> MFA: kiểm tra aal2 ở API và require_role()</td><td>E01</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> </td></tr>
+<tr class=""><td><b>I-01-03a</b> SCR-02: Edge Function admin-accounts</td><td>E01</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td><span class="b rev">PL review</span> Nơi duy nhất giữ khóa secret (PREMISE #1)</td></tr>
+<tr class=""><td><b>I-01-03b</b> SCR-02: function SQL đọc auth.users</td><td>E01</td><td class="n">1</td><td class="n">2</td><td class="n swp">2</td><td> Giả định G-5</td></tr>
+<tr class=""><td><b>I-01-03c</b> SCR-02: màn hình quản lý tài khoản</td><td>E01</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> Khóa tài khoản dựa vào is_active (PREMISE #10)</td></tr>
+<tr class=""><td><b>I-01-04</b> Audit sự kiện đăng nhập, đổi quyền</td><td>E01</td><td class="n">1</td><td class="n">2</td><td class="n swp">2</td><td> Thay cho epic E13</td></tr>
+<tr class=""><td><b>I-02-01a</b> Lịch sử tư cách: migration, ràng buộc kỳ không chồng nhau</td><td>E02</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td><span class="b legal">許可/承認・規程</span> <span class="b rev">PL review</span> Migration dữ liệu có sẵn</td></tr>
+<tr class=""><td><b>I-02-01b</b> Lịch sử tư cách: trade_block_reason() lấy dòng theo ngày</td><td>E02</td><td class="n">1</td><td class="n">3</td><td class="n swp">3</td><td><span class="b legal">許可/承認・規程</span> <span class="b hitl">HITL せり/相対</span> Hàm kiểm tra dùng chung cho 相対 và せり</td></tr>
+<tr class=""><td><b>I-02-01c</b> Lịch sử tư cách: API PAR-5..7</td><td>E02</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td><span class="b legal">許可/承認・規程</span> Giả định G-1, G-2</td></tr>
+<tr class=""><td><b>I-02-02</b> SCR-03/05: danh sách, tab, lọc theo căn cứ</td><td>E02</td><td class="n">2</td><td class="n">1</td><td class="n swp">2</td><td><span class="b legal">許可/承認・規程</span> Phân biệt 4 vai trò và căn cứ 許可 / 承認</td></tr>
+<tr class=""><td><b>I-02-03</b> SCR-04: chi tiết, cấp mới, đổi trạng thái, email</td><td>E02</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td><span class="b legal">許可/承認・規程</span> Email là dữ liệu cá nhân (APPI)</td></tr>
+<tr class=" clarrow"><td><b>I-02-03c</b> Làm rõ sự đồng ý nhận email</td><td>E02</td><td class="n">—</td><td class="n">—</td><td class="n swp">—</td><td><span class="b clar">làm rõ</span> Việc làm rõ, ước 4 giờ BrSE</td></tr>
+<tr class=""><td><b>I-02-04a</b> 参加上限: cột daily_limit_jpy + PAR-8</td><td>E02</td><td class="n">2</td><td class="n">1</td><td class="n swp">2</td><td> Hướng chốt H-5</td></tr>
+<tr class=""><td><b>I-02-04b</b> 参加上限: 相対 chặn, せり chỉ cảnh báo</td><td>E02</td><td class="n">1</td><td class="n">3</td><td class="n swp">3</td><td><span class="b hitl">HITL せり/相対</span> HITL: kết quả せり đã xác nhận tại sàn (PREMISE #8)</td></tr>
+<tr class=""><td><b>I-02-04c</b> 参加上限: TRD-7 + hiển thị ở SCR-10</td><td>E02</td><td class="n">2</td><td class="n">1</td><td class="n swp">2</td><td> </td></tr>
+<tr class=""><td><b>I-02-05</b> Job chuyển 失効 lúc 00:10 JST</td><td>E02</td><td class="n">1</td><td class="n">2</td><td class="n swp">2</td><td> Giả định G-3</td></tr>
+<tr class=""><td><b>I-03-01</b> SCR-06/07/08: hoàn thiện, thử tablet tại bến</td><td>E03</td><td class="n">1</td><td class="n">2</td><td class="n swp">2</td><td><span class="b hitl">HITL せり/相対</span> 目利き do người đánh giá</td></tr>
+<tr class=""><td><b>I-03-02</b> SCR-09: điều chỉnh thuộc tính lô</td><td>E03</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td><span class="b rev">PL review</span> Blocked bởi I-03-02c</td></tr>
+<tr class=" clarrow"><td><b>I-03-02c</b> Làm rõ ảnh hưởng tới giao dịch đã chốt</td><td>E03</td><td class="n">—</td><td class="n">—</td><td class="n swp">—</td><td><span class="b clar">làm rõ</span> Việc làm rõ, ước 4 giờ BrSE</td></tr>
+<tr class=""><td><b>I-04-01</b> SCR-10: lọc người mua theo quyền mua, phím tắt, tự tải lại</td><td>E04</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td><span class="b hitl">HITL せり/相対</span> Nhập ≠ chốt</td></tr>
+<tr class=""><td><b>I-04-02a</b> 差戻し: migration + function return_trade()</td><td>E04</td><td class="n">1</td><td class="n">3</td><td class="n swp">3</td><td><span class="b hitl">HITL せり/相対</span> Người trả ≠ người nhập (PREMISE #3)</td></tr>
+<tr class=""><td><b>I-04-02b</b> 差戻し: API TRD-3, TRD-8 + màn hình</td><td>E04</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td><span class="b hitl">HITL せり/相対</span> </td></tr>
+<tr class=""><td><b>I-04-03</b> SCR-11: lọc trạng thái giao hàng, dòng tổng</td><td>E04</td><td class="n">1</td><td class="n">1</td><td class="n swp">1</td><td> </td></tr>
+<tr class=""><td><b>I-05-01</b> SCR-12: lọc quyền mua せり, giờ không ở tương lai, bảng mới</td><td>E05</td><td class="n">2</td><td class="n">1</td><td class="n swp">2</td><td><span class="b hitl">HITL せり/相対</span> Không OCR, không đặt giá online</td></tr>
+<tr class=""><td><b>I-05-02</b> SCR-13: lọc theo phiên, CSV</td><td>E05</td><td class="n">1</td><td class="n">1</td><td class="n swp">1</td><td> </td></tr>
+<tr class=""><td><b>I-06-01a</b> 補足依頼: migration enum needs_info</td><td>E06</td><td class="n">1</td><td class="n">2</td><td class="n swp">2</td><td> </td></tr>
+<tr class=""><td><b>I-06-01b</b> 補足依頼: COR-3, COR-5 + màn hình</td><td>E06</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> Giả định G-4</td></tr>
+<tr class=""><td><b>I-06-02</b> Đính kèm bằng chứng cho yêu cầu sửa</td><td>E06</td><td class="n">2</td><td class="n">1</td><td class="n swp">2</td><td> Phụ thuộc I-14-01</td></tr>
+<tr class=""><td><b>I-06-03</b> COR-1: server tự lọc theo người yêu cầu</td><td>E06</td><td class="n">1</td><td class="n">1</td><td class="n swp">1</td><td> PREMISE #4</td></tr>
+<tr class=""><td><b>I-07-01a</b> Ngoại lệ, tranh chấp: migration</td><td>E07</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> </td></tr>
+<tr class=""><td><b>I-07-01b</b> SCR-18 ngoại lệ giao hàng</td><td>E07</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> </td></tr>
+<tr class=""><td><b>I-07-01c</b> SCR-20 tranh chấp</td><td>E07</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> </td></tr>
+<tr class=""><td><b>I-07-02</b> Liên kết giao hàng – quyết toán</td><td>E07</td><td class="n">2</td><td class="n">1</td><td class="n swp">2</td><td> </td></tr>
+<tr class=""><td><b>I-08-01</b> SCR-19: dòng tổng, nhắc yêu cầu sửa đang chờ</td><td>E08</td><td class="n">1</td><td class="n">1</td><td class="n swp">1</td><td> </td></tr>
+<tr class=""><td><b>I-08-02</b> Batch báo cáo chạy khi khóa ngày + cảnh báo 10:50</td><td>E08</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td><span class="b rev">PL review</span> Mốc 11:00; phụ thuộc I-00-01 (PREMISE #7)</td></tr>
+<tr class="moneyrow clarrow"><td><b>I-09-00</b> Làm rõ quy tắc 完納奨励金 (QA#23/24)</td><td>E09</td><td class="n">—</td><td class="n">—</td><td class="n swp">—</td><td><span class="b clar">làm rõ</span> <span class="b money">完納奨励金</span> Việc làm rõ, ước 4 giờ BrSE. Chặn cả epic</td></tr>
+<tr class="moneyrow"><td><b>I-09-01a</b> Ghi nhận thanh toán: bảng payments, incentive_periods</td><td>E09</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td><span class="b money">完納奨励金</span> <span class="b rev">PL review</span> Blocked bởi I-09-00</td></tr>
+<tr class="moneyrow"><td><b>I-09-01b</b> Ghi nhận thanh toán: SCR-22 nhập tay</td><td>E09</td><td class="n">2</td><td class="n">1</td><td class="n swp">2</td><td><span class="b money">完納奨励金</span> Blocked bởi I-09-00</td></tr>
+<tr class="moneyrow"><td><b>I-09-02a</b> Hàm tính theo version: ×110/100, làm tròn xuống, quá hạn = 0</td><td>E09</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td><span class="b money">完納奨励金</span> <span class="b rev">PL review</span> Tính tiền thật. Cận dưới khi chưa có bảng tỷ lệ</td></tr>
+<tr class="moneyrow"><td><b>I-09-02b</b> Bộ test vector Appendix C</td><td>E09</td><td class="n">1</td><td class="n">3</td><td class="n swp">3</td><td><span class="b money">完納奨励金</span> <span class="b rev">PL review</span> Review 2 người</td></tr>
+<tr class="moneyrow"><td><b>I-09-03</b> Chênh lệch kỳ sau (sau khi khóa)</td><td>E09</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td><span class="b money">完納奨励金</span> <span class="b rev">PL review</span> Blocked bởi I-09-02</td></tr>
+<tr class="moneyrow"><td><b>I-09-04a</b> SCR-21 bản thật, hiển thị version đã áp dụng</td><td>E09</td><td class="n">2</td><td class="n">1</td><td class="n swp">2</td><td><span class="b money">完納奨励金</span> </td></tr>
+<tr class="moneyrow"><td><b>I-09-04b</b> Bỏ bảng mock và nhãn サンプルデータ</td><td>E09</td><td class="n">1</td><td class="n">1</td><td class="n swp">1</td><td><span class="b money">完納奨励金</span> Chỉ làm khi I-09-02 qua test vector</td></tr>
+<tr class=""><td><b>I-10-01a</b> rule_versions: migration</td><td>E10</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td><span class="b legal">許可/承認・規程</span> Lập ≠ duyệt, tối đa 4 lần/năm</td></tr>
+<tr class=""><td><b>I-10-01b</b> rule_at() + test ranh giới ngày hiệu lực</td><td>E10</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td><span class="b legal">許可/承認・規程</span> <span class="b rev">PL review</span> Mọi phép tính dùng quy tắc đều gọi hàm này</td></tr>
+<tr class=""><td><b>I-10-02</b> SCR-23 lập / duyệt / rollback</td><td>E10</td><td class="n">3</td><td class="n">2</td><td class="n swp">6</td><td><span class="b legal">許可/承認・規程</span> Chưa có detail design (giả định G-6)</td></tr>
+<tr class=""><td><b>I-11-01</b> Hạ tầng gửi: Edge Function + Amazon SES + log + thử lại 3 lần</td><td>E11</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td> Hướng chốt H-2</td></tr>
+<tr class=""><td><b>I-11-02</b> Sự kiện baseline + SCR-24/25</td><td>E11</td><td class="n">3</td><td class="n">2</td><td class="n swp">6</td><td><span class="b rev">PL review</span> Blocked bởi I-11-02c</td></tr>
+<tr class=" clarrow"><td><b>I-11-02c</b> Làm rõ người nhận, ngưỡng thông báo</td><td>E11</td><td class="n">—</td><td class="n">—</td><td class="n swp">—</td><td><span class="b clar">làm rõ</span> Việc làm rõ, ước 4 giờ BrSE</td></tr>
+<tr class=""><td><b>I-12-01a</b> Báo cáo ngày RPT-01..03</td><td>E12</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td><span class="b rev">PL review</span> Chờ mẫu báo cáo của khách</td></tr>
+<tr class=""><td><b>I-12-01b</b> Báo cáo ngày RPT-04..06</td><td>E12</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> </td></tr>
+<tr class=""><td><b>I-12-01d</b> Báo cáo ngày RPT-07..09</td><td>E12</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> </td></tr>
+<tr class=" clarrow"><td><b>I-12-01c</b> Xin mẫu báo cáo của khách</td><td>E12</td><td class="n">—</td><td class="n">—</td><td class="n swp">—</td><td><span class="b clar">làm rõ</span> Việc làm rõ, ước 4 giờ BrSE</td></tr>
+<tr class=""><td><b>I-12-02</b> Báo cáo tháng RPT-10..12</td><td>E12</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> </td></tr>
+<tr class=""><td><b>I-12-03</b> CSV kế toán ACT-1 + bảng lần xuất + thuế 8%</td><td>E12</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> Thuế 8% chờ xác nhận ở I-09-00</td></tr>
+<tr class=""><td><b>I-14-01</b> Bucket Storage riêng tư + bảng attachments + link có hạn</td><td>E14</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> </td></tr>
+<tr class=""><td><b>I-14-02</b> Chuyển sang S3 Glacier sau 3 năm + khôi phục</td><td>E14</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td> Hướng chốt H-3</td></tr>
+<tr class=" clarrow"><td><b>I-15-01a</b> Làm rõ cách cấp mã lô khi offline</td><td>E15</td><td class="n">—</td><td class="n">—</td><td class="n swp">—</td><td><span class="b clar">làm rõ</span> Việc làm rõ, ước 4 giờ BrSE</td></tr>
+<tr class=""><td><b>I-15-01b1</b> Offline: lưu tạm, hàng đợi</td><td>E15</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td><span class="b rev">PL review</span> Ban đầu chấm 3 × 3 = 9 nên đã tách b1 / b2</td></tr>
+<tr class=""><td><b>I-15-01b2</b> Offline: gửi lại, chống trùng, ngày ghi nhận</td><td>E15</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td><span class="b rev">PL review</span> Giả định G-7</td></tr>
+<tr class=""><td><b>I-15-02</b> Giám sát SCR-29</td><td>E15</td><td class="n">2</td><td class="n">1</td><td class="n swp">2</td><td> </td></tr>
+<tr class=""><td><b>I-15-03</b> Load test giờ cao điểm, gồm chốt đồng thời</td><td>E15</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> </td></tr>
+<tr class=""><td><b>I-16-01a</b> Nhập, mapping, làm sạch</td><td>E16</td><td class="n">2</td><td class="n">3</td><td class="n swp">6</td><td><span class="b rev">PL review</span> Cận dưới: chưa có dữ liệu mẫu</td></tr>
+<tr class=""><td><b>I-16-01b</b> Đối chiếu số bản ghi và số tiền, rehearsal</td><td>E16</td><td class="n">2</td><td class="n">2</td><td class="n swp">4</td><td> </td></tr>
+<tr class=" clarrow"><td><b>I-16-01c</b> Xin file dữ liệu mẫu</td><td>E16</td><td class="n">—</td><td class="n">—</td><td class="n swp">—</td><td><span class="b clar">làm rõ</span> Việc làm rõ, ước 4 giờ BrSE</td></tr>
+</table>
+
+<h2>3. Giả định và issue cần PL review</h2>
+<h3>Giả định khi chấm</h3>
+<ul>
+<li>Chỉ chấm phần việc còn lại trên nền prototype LAB-2; phần prototype đã làm đúng thiết kế không có issue.</li>
+<li>Một issue tối đa 6 SWP (tương đương 3 ngày công). Phần nào chấm 9 SWP đã được tách sub-issue (I-15-01b → b1/b2, I-16-01 → a/b).</li>
+<li>Việc làm rõ với khách không chấm SWP; ước trực tiếp 4 giờ BrSE mỗi việc.</li>
+<li>Quy đổi dùng ở estimate.md: 1 SWP = 4 giờ dev; tổng giờ = giờ dev × 5/3 theo tỷ lệ effort của LAB-1.</li>
+<li>21 màn hình chưa có detail design được chấm theo Function specifications LAB-1 và prototype LAB-2 (giả định G-6), nên độ tin cậy thấp hơn.</li>
+<li>Số liệu nghiệp vụ chưa có đáp án của khách (công thức 完納奨励金, thuế, dữ liệu mẫu) được chấm theo giả định của PREMISE; đây là <b>cận dưới</b>.</li>
+</ul>
+<h3>Vì sao 完納奨励金 tách riêng</h3>
+<ul>
+<li>Bị chặn bởi câu hỏi chưa có đáp án (I-09-00); tách riêng để epic đối soát và báo cáo không bị chặn theo.</li>
+<li>Kết quả là số tiền trả cho người tham gia: cần người review hiểu tài chính và bộ test vector riêng.</li>
+<li>Phụ thuộc version quy chế (I-10-01) và dữ liệu thanh toán (I-09-01).</li>
+</ul>
+<h3>Issue cần PL review trước khi chốt</h3>
+<ul>
+<li><b>I-00-03</b> (E00) Hạ tầng production: gói trả phí, PITR, diễn tập khôi phục: Chờ khách chọn gói hạ tầng</li>
+<li><b>I-01-01</b> (E01) RLS giới hạn đọc theo role: 16 bảng; chạm mọi màn hình đọc dữ liệu</li>
+<li><b>I-01-03a</b> (E01) SCR-02: Edge Function admin-accounts: Nơi duy nhất giữ khóa secret (PREMISE #1)</li>
+<li><b>I-02-01a</b> (E02) Lịch sử tư cách: migration, ràng buộc kỳ không chồng nhau: Migration dữ liệu có sẵn</li>
+<li><b>I-03-02</b> (E03) SCR-09: điều chỉnh thuộc tính lô: Blocked bởi I-03-02c</li>
+<li><b>I-08-02</b> (E08) Batch báo cáo chạy khi khóa ngày + cảnh báo 10:50: Mốc 11:00; phụ thuộc I-00-01 (PREMISE #7)</li>
+<li><b>I-09-01a</b> (E09) Ghi nhận thanh toán: bảng payments, incentive_periods: Blocked bởi I-09-00</li>
+<li><b>I-09-02a</b> (E09) Hàm tính theo version: ×110/100, làm tròn xuống, quá hạn = 0: Tính tiền thật. Cận dưới khi chưa có bảng tỷ lệ</li>
+<li><b>I-09-02b</b> (E09) Bộ test vector Appendix C: Review 2 người</li>
+<li><b>I-09-03</b> (E09) Chênh lệch kỳ sau (sau khi khóa): Blocked bởi I-09-02</li>
+<li><b>I-10-01b</b> (E10) rule_at() + test ranh giới ngày hiệu lực: Mọi phép tính dùng quy tắc đều gọi hàm này</li>
+<li><b>I-11-02</b> (E11) Sự kiện baseline + SCR-24/25: Blocked bởi I-11-02c</li>
+<li><b>I-12-01a</b> (E12) Báo cáo ngày RPT-01..03: Chờ mẫu báo cáo của khách</li>
+<li><b>I-15-01b1</b> (E15) Offline: lưu tạm, hàng đợi: Ban đầu chấm 3 × 3 = 9 nên đã tách b1 / b2</li>
+<li><b>I-15-01b2</b> (E15) Offline: gửi lại, chống trùng, ngày ghi nhận: Giả định G-7</li>
+<li><b>I-16-01a</b> (E16) Nhập, mapping, làm sạch: Cận dưới: chưa có dữ liệu mẫu</li>
+</ul>
+<footer>Báo cáo tự đủ (CSS nhúng sẵn, không tải file ngoài). Không chứa nguyên văn RFP, dữ liệu thật hay thông tin cá nhân. Số liệu tính tự động từ danh sách issue trong file này.</footer>
+</main></body></html>

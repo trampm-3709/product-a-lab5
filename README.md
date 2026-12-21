@@ -24,7 +24,7 @@ Product A **không phải sàn đấu giá**: 相対取引 chiếm khoảng 90%,
 |---|---|
 | Repo | 【điền URL repo】 |
 | GitHub Project | 【điền URL Project】 |
-| Báo cáo HTML của skill chấm SWP | [`swp-report/【tên file】.html`](swp-report/) |
+| Báo cáo HTML của skill chấm SWP | [`swp-report/swp-report-product-a.html`](swp-report/swp-report-product-a.html) |
 
 **Đã mở thử cả ba link bằng cửa sổ ẩn danh**, không đăng nhập GitHub: 【điền ngày đã kiểm tra】
 
